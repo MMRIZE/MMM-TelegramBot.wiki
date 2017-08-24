@@ -1,5 +1,5 @@
 Welcome to the MMM-TelegramBot wiki!
 
-[[How to add your commands]]
-
-[[API reference]]
+- [[Installation]]
+- [[How to add your commands]]
+- [[API reference]]
