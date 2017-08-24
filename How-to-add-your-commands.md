@@ -139,4 +139,46 @@ getCommands: function(commander) {
 # 4-1. In `notification`
 If you use `notificationReceived` instead of `callback`, only `handler.args` will be carried to `.notificationReceived()` as `payload`. `handler` itself is not carried. In this case, you cannot `react` because `handler` is not carried.
 
-# 5. Only text reply?
+# 5. `callback: function(command, handler)`
+Let's examine callback function.
+
+`command` is string of your command. You can control multi commands in one callback function with this parameter.
+```javascript
+getCommands: function(commander) {
+  commander.add({
+    command: 'tv',
+    callback: 'command_home',
+  })
+  commander.add({
+    command: 'radio',
+    callback: 'command_home',
+  })
+}
+
+command_home: function(command, handler) {
+  if (command == 'tv') { ... }
+}
+```
+
+`handler` object is the magic of this TelegramBot!
+Usually, `handler` object has this structure. You can use this values for more detailed execution.
+```json
+```
+And it has three reaction functions.
+- `handler.reply()`
+- `handler.say()`
+- `handler.ask()`
+See another page [[More detailed reference]]
+
+
+# 6. Pour some sugar on me
+You can add description of command for convenience. This description will be shown by `/help [command]`. You can use `markdown`.
+```javascript
+getCommands: function(commander) {
+  commander.add({
+    command: 'tvon',
+    description: "You can turn on TV with this command.\nTry `/tvon`.",
+    callback: 'turnOnTV'
+  })
+}
+```
