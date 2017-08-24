@@ -20,10 +20,26 @@ getCommands: function(commander) {
 ```
 This makes your command `/tvon` be added in TelegramBot.
 
+Or you can return your commands without `commander` object.
+```javascript
+getCommands: function(commander) {
+  return [
+    {
+      command: 'tvon',
+      callback: 'turnOnTV'
+    }
+  ]
+},
+```
+
 When this command `/tvon` is called by a user in Telegram, your callback-function named `turnOnTV` will be executed.
 It's really easy, isn't it?
 
 `.getCommands()` function is used for getting available commands of your module. It might be also used for other Commander modules like voice assistants, web admins, sensors, buttons, or any other modules which want to command other modules.
+
+Wait! If some module has already registered the same command with mine, what happens? 
+
+In that case, your `/tvon` will be changed to `/tvon0` or `/tvon1` or `/tvon2`, ... automatically. Don't worry. It depends on which modules user has installed. And your callback-function or commands or arguments are never affected.
 
 # 2. Use `Notification`
 Your module might be commanded by notification already.
