@@ -165,9 +165,42 @@ command_home: function(command, handler) {
 ```
 
 `handler` object is the magic of this TelegramBot!
-Usually, `handler` object has this structure. You can use this values for more detailed execution.
-```json
+Usually, `handler` object has this structure. You can use these values for more detailed execution.
+```javascript
+TelegramBotMessageHandler = {
+  chatId : number or string, // represents which chat room the command came from
+  messageId : number or string, // id of this command message
+  userId : number or string, // id of the user who sends this command.  
+  sessionId : string, //if this message is the answer of previous .ask(), the seesionId which you've set for this dialog session will be set here.
+  
+  message: [Object], // See below
+  args : [Object], // See upper section 4.
+  callbacks : [ask(), reply(), say()],
 ```
+Details of `message` object:
+```javascript
+message = {
+  admin: 'admin' or null, //if this message came from admin chat room by admin, this value will be 'admin'
+  date : number(unix Timestamp), //time of message emitted
+  message_id : number or string,
+  text : string, // whole text of message including command and arguments (e.g. '/tvon blah blah blah')
+  chat : {
+    id : number or string, //id of chat room
+    username : string, //username of the owner who owns this chat room
+    first_name : string, //first name of this owner
+    last_name : string, //last name of this owner
+  },
+  from : {
+    id : number or string, //id of user who sends this command
+    username : string, //username of this sender who sends this command
+    first_name : string, //first name of this sender
+    last_name : string, //last name of this sender
+    language_code : string //language code of this sender.
+  },
+  }
+}
+```
+
 And it has three reaction functions.
 - `handler.reply()`
 - `handler.say()`
