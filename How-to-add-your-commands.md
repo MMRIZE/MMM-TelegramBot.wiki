@@ -31,6 +31,7 @@ getCommands: function(commander) {
   ]
 },
 ```
+> Don't use both methods together at same time. Your command will be registered twice.
 
 When this command `/tvon` is called by a user in Telegram, your callback-function named `turnOnTV` will be executed.
 It's really easy, isn't it?
