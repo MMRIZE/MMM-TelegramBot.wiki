@@ -6,5 +6,7 @@ Therefore, It's not so good practice to tell something to the user without comma
 
 However, for the admin, you can tell to admin whenever you want. Send notification to `MMM-TelegramBot`, it will be shown in chat room of admin. 
 ```javascript
-this.sendNotification('TELBOT_TELL_ADMIN', "There is something wrong...")
+this.sendNotification('TELBOT_TELL_ADMIN', "Temperature is too high...")
 ```
+
+## reply() and say()
