@@ -22,7 +22,7 @@ handler.ask("TYPE", requireds, options={}, sessionId, callbackForAnswer)
 ### TEXT
 `handler.say('TEXT', text, options={})`
 #### required
-`text`is string.
+- `text`is string.
 #### options
 See for `options` : https://core.telegram.org/bots/api#sendmessage
 #### example
@@ -104,6 +104,46 @@ See for `options` : https://core.telegram.org/bots/api#sendphoto
 ```
 handler.reply("PHOTO_PATH", "/home/pi/MagicMirror/public/sample.jpg", {caption:"Coolest Picture"})
 ```
+
+### AUDIO_URL
+`handler.say('AUDIO_URL', url, options={})`
+#### required
+- `url` is URL of external audio resource. (on the internet)
+#### options
+See for `options` : https://core.telegram.org/bots/api#sendaudio
+But sometimes, the options like 'title' or 'performer' could not work as intend. I think this is the problem of  `Telegram Bot API` or `node-telegram-bot-api`
+#### example
+```
+handler.reply("AUDIO_URL", "http://sample.com/sample.mp3")
+```
+
+### AUDIO_PATH
+`handler.say('AUDIO_PATH', path, options={})`
+#### required
+- `path` is absolute path of internal audio file resource. (in your raspberry pi)
+#### options
+See for `options` : https://core.telegram.org/bots/api#sendaudio
+But sometimes, the options like 'title' or 'performer' could not work as intend. I think this is the problem of  `Telegram Bot API` or `node-telegram-bot-api`
+#### example
+```
+handler.reply("AUDIO_PATH", "/home/pi/MagicMirror/public/sample.mp3")
+```
+
+### You can also use these;
+- `VIDEO_URL`
+- `VIDEO_PATH`
+- `VOICE_URL`
+- `VOICE_PATH`
+- `DOCUMENT_URL`
+- `DOCUMENT_PATH`
+
+Every `*_URL` requires `url` for the parameter, and every `*_PATH` requires `path` for the parameter.
+
+For available options, See https://core.telegram.org/bots/api
+
+In `.ask()`, you can use only `'TEXT'`. Question is text, isn't it? 
+
+This module doesn't validate your parameters, so you should call these methods with careful.
 
 ## `.reply()` and `.say()`
 These two methods of `handler` are almost same. but `.reply()` will be attached to the specific message.(usually previous command of the user).
