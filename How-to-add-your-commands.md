@@ -181,7 +181,7 @@ Details of `message` object:
 ```javascript
 message = {
   admin: 'admin' or null, //if this message came from admin chat room by admin, this value will be 'admin'
-  date : number(unix Timestamp), //time of message emitted
+  date : number (unix Timestamp), //time of message carried
   message_id : number or string,
   text : string, // whole text of message including command and arguments (e.g. '/tvon blah blah blah')
   chat : {
@@ -197,7 +197,6 @@ message = {
     last_name : string, //last name of this sender
     language_code : string //language code of this sender.
   },
-  }
 }
 ```
 
@@ -206,7 +205,7 @@ And it has three reaction functions.
 - `handler.say()`
 - `handler.ask()`
 
-See another page [[Guide for design your command]]
+See more detailed information : [[Guide for design your command]]
 
 
 # 6. Pour some sugar on me
