@@ -10,6 +10,9 @@ If you get a rejection from module developer, I'll consider implementing that co
 
 ## Why my TelegramBot doesn't react to my command?
 First, your `Mirror` should be running on.
+
 Second, Your `Mirror` should have no error or exception on running currently.
+
 Third, Some commands might not react. Ask the command provider.
+
 Last, If your TelegramBot was out of works(when your mirror was powered off, or your mirror was halted by error...), the old commands are not executed. Because it could make unintended execution. So TelegramBot will ignore old commands.
