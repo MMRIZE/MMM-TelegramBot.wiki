@@ -95,5 +95,48 @@ getCommands: function(commander) {
 You can pre-define pattern of arguements to catch.
 - `/tv` : handler.args = null
 - `/tv blah blah blah` : handler.args = null
-- `/tv on` : handler.args = 'on'
-- `/tv please my tv off` : handler.args = 'off'
+- `/tv on` : handler.args[1] = 'on'
+- `/tv offensive behavior is not good` : handler.args[1] = 'off' (well, maybe this is not your intend, anyway.)
+
+```javascript
+getCommands: function(commander) {
+  commander.add({
+    command: 'tv',
+    callback: 'command_turnTV',
+    args_pattern : [/on|off/, "/after:[0-9]+/"]
+  })
+}
+```
+`args_pattern` could be `RegExp` Object (`/[a-z]+/`), `RegExp like string` (`"/[a-z]+/"`) or just string (`"[a-z]+"`)
+Anyway, like in this case, you can use multi patterns for catching arguments.
+- `/tv on blah blah after:10` : handler.args[0] = 'on', handler.args[1] = 'after:10'
+
+You can use `()` for grouping or catch complicated pattern. When `()` is used, the returned arguments has an array of `RegExp.exec()` result.
+```javascript
+getCommands: function(commander) {
+  commander.add({
+    command: 'tv',
+    callback: 'command_turnTV',
+    args_pattern : [/on|off/, "/after:([0-9]+)/"]
+  })
+}
+```
+- `/tv on blah blah after:10` : handler.args[0] = 'on', handler.args[1][1] = '10'
+
+Well, the regular expression is always difficult to understand. You can give name your catched pattern for easy using.
+```javascript
+getCommands: function(commander) {
+  commander.add({
+    command: 'tv',
+    callback: 'command_turnTV',
+    args_pattern : [/on|off/, "/after:([0-9]+)/"],
+    args_mapping : ["onoff", "time"]
+  })
+}
+```
+- `/tv after:10 on` : handler.args['onoff'] = 'on', handler.args['time'][1] = '10'.
+
+# 4-1. In `notification`
+If you use `notificationReceived` instead of `callback`, only `handler.args` will be carried to `.notificationReceived()` as `payload`. `handler` itself is not carried. In this case, you cannot `react` because `handler` is not carried.
+
+# 5. Only text reply?
