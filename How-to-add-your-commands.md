@@ -7,7 +7,7 @@ Your module might already have some functions to execute.
 ```javascript
 turnOnTV: function() {
   // your code for turning on TV
-}
+},
 ```
 In this case, add below function in your module. It's just 6 lines and it would cause no side-effect to your existing codes.
 ```javascript
@@ -16,7 +16,7 @@ getCommands: function(commander) {
     command: 'tvon',
     callback: 'turnOnTV'
   })
-}
+},
 ```
 This makes your command `/tvon` be added in TelegramBot.
 
@@ -32,7 +32,7 @@ notificationReceived: function(notification, payload, sender) {
   if (notification == 'turnOffTV') {
     this.turnOffTV()
   }
-}
+},
 ```
 In this case, even easier than 1.
 ```javascript
@@ -40,7 +40,7 @@ getCommands: function(commander) {
   commander.add({
     command: 'turnOffTV',
   })
-}
+},
 ```
 When `callback` is omitted, TelegramBot send user's command `/turnOffTV` to your `.notificationReceived()` function as 'notification'.
 
@@ -52,16 +52,16 @@ getCommands: function(commander) {
     command: 'tvon',
     callback: 'command_turnOnTV'
   })
-}
+},
 
 command_turnOnTV: function(command, handler) {
   this.turnOnTV()
   handler.reply("TEXT", "Yes, Sir!")
-}
+},
 
 turnOnTV: function() {
   // your code for turning on TV
-}
+},
 ```
 When the user tries `/tvon`, `Yes, Sir!` will be responded on Telegram.
 
@@ -73,11 +73,11 @@ getCommands: function(commander) {
     command: 'tv',
     callback: 'command_turnTV'
   })
-}
+},
 
 command_turnTV: function(command, handler) {
   console.log(handler.args)
-}
+},
 ```
 If a user command `/tv` or `/tv blah blah blah`, Your `handler.args` carries user inputs.
 - `/tv` : handler.args = null
@@ -90,7 +90,7 @@ getCommands: function(commander) {
     callback: 'command_turnTV',
     args_pattern : ['on|off']
   })
-}
+},
 ```
 You can pre-define pattern of arguements to catch.
 - `/tv` : handler.args = null
@@ -105,7 +105,7 @@ getCommands: function(commander) {
     callback: 'command_turnTV',
     args_pattern : [/on|off/, "/after:[0-9]+/"]
   })
-}
+},
 ```
 `args_pattern` could be `RegExp` Object (`/[a-z]+/`), `RegExp like string` (`"/[a-z]+/"`) or just string (`"[a-z]+"`)
 Anyway, like in this case, you can use multi patterns for catching arguments.
@@ -119,7 +119,7 @@ getCommands: function(commander) {
     callback: 'command_turnTV',
     args_pattern : [/on|off/, "/after:([0-9]+)/"]
   })
-}
+},
 ```
 - `/tv on blah blah after:10` : handler.args[0] = 'on', handler.args[1][1] = '10'
 
@@ -132,7 +132,7 @@ getCommands: function(commander) {
     args_pattern : [/on|off/, "/after:([0-9]+)/"],
     args_mapping : ["onoff", "time"]
   })
-}
+},
 ```
 - `/tv after:10 on` : handler.args['onoff'] = 'on', handler.args['time'][1] = '10'.
 
@@ -153,11 +153,11 @@ getCommands: function(commander) {
     command: 'radio',
     callback: 'command_home',
   })
-}
+},
 
 command_home: function(command, handler) {
   if (command == 'tv') { ... }
-}
+},
 ```
 
 `handler` object is the magic of this TelegramBot!
@@ -181,5 +181,5 @@ getCommands: function(commander) {
     description: "You can turn on TV with this command.\nTry `/tvon`.",
     callback: 'turnOnTV'
   })
-}
+},
 ```
