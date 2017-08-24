@@ -168,7 +168,7 @@ And it has three reaction functions.
 - `handler.reply()`
 - `handler.say()`
 - `handler.ask()`
-See another page [[More detailed reference]]
+See another page [[Guide for design your command]]
 
 
 # 6. Pour some sugar on me
