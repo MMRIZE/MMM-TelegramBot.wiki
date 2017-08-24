@@ -109,8 +109,8 @@ getCommands: function(commander) {
 },
 ```
 You can pre-define pattern of arguements to catch. Matched result would be result of `RegExp.exec()`.
-- `/tv` : `handler.args = null` (This command is called without any additional parameter.)
-- `/tv blah blah blah` : `handler.args == [null]` (This command is called with something, but not matched your pattern array.)
+- `/tv` : `handler.args == null` (This command is called without any additional parameter.)
+- `/tv blah blah blah` : `handler.args == [null]` (This command is called with something, but not matched with your pattern array.)
 - `/tv on` : `handler.args[0] == 'on'`
 - `/tv offensive behavior is not good` : `handler.args[0] == 'off'` (well, maybe this is not your intend, anyway.)
 
