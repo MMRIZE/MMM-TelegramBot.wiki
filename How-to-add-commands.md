@@ -46,7 +46,7 @@ In that case, your `/tvon` will be changed to `/tvon0` or `/tvon1` or `/tvon2`, 
 Your module might be controllable by notification already.
 ```javascript
 notificationReceived: function(notification, payload, sender) {
-  if (notification == 'turnOffTV') {
+  if (notification == 'TURN_OFF_TV') {
     this.turnOffTV()
   }
 },
@@ -55,11 +55,11 @@ In this case, even easier than 1.
 ```javascript
 getCommands: function(commander) {
   commander.add({
-    command: 'turnOffTV',
+    command: 'TURN_OFF_TV',
   })
 },
 ```
-When `callback` is omitted, TelegramBot send user's command `/turnOffTV` to your `.notificationReceived()` function as 'notification'.
+When `callback` is omitted, TelegramBot send user's command `/TURN_OFF_TV` to your `.notificationReceived()` function as 'notification'.
 
 # 3. Reaction
 But these two methods are not so good because there is no reaction for the user. We can make your command to response.
