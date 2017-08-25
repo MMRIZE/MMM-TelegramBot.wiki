@@ -1,4 +1,4 @@
-TelegramBot is a bridge interface between user and module. So It is not so useful without supports of other modules. (See [[Why should my module support TelegramBot]])
+TelegramBot is a bridge interface between user and module. So It is not so useful without supports of other modules. (See [[Guide for design command]])
 
 Adding your command to TelegramBot is very easy.
 
