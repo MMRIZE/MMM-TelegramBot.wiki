@@ -143,7 +143,7 @@ For available options, See https://core.telegram.org/bots/api
 
 In `.ask()`, you can use only `'TEXT'`. Question is text, isn't it? 
 
-This module doesn't validate your parameters, so you should call these methods with careful.
+This module doesn't validate your parameters, so you should call these methods with fully validated parameters.
 
 ## `.reply()` and `.say()`
 These two methods of `handler` are almost same. but `.reply()` will be attached to the specific message.(usually previous command of the user).
