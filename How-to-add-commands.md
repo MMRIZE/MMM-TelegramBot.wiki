@@ -223,7 +223,7 @@ And it has three reaction functions.
 - `handler.say()`
 - `handler.ask()`
 
-See more detailed information : [[Guide for design your command]]
+See more detailed information : [[Guide for design command]]
 
 
 # 6. Pour some sugar on me
