@@ -14,9 +14,9 @@ this.sendNotification('TELBOT_TELL_ADMIN', "Temperature is too high...")
 
 Generally, you can use these methods like belows;
 ```javascript
-handler.say("TYPE", requireds, options={})
-handler.reply("TYPE", requireds, options={}) //.reply and .say are almost same
-handler.ask("TYPE", requireds, options={}, sessionId, callbackForAnswer)
+handler.say("TYPE", required, options={})
+handler.reply("TYPE", required, options={}) //.reply and .say are almost same
+handler.ask("TYPE", required, options={}, sessionId, callbackForAnswer)
 ```
 
 ### TEXT
