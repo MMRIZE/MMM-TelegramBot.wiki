@@ -109,7 +109,7 @@ getCommands: function(commander) {
   })
 },
 ```
-You can use pre-defined pattern of arguements been caught. Matched values would be result of `RegExp.exec()`.
+You can use pre-defined pattern of arguements to catch them. Matched values would be result of `RegExp.exec()`.
 - `/tv` : `handler.args == null` (This command is called without any additional parameter.)
 - `/tv blah blah blah` : `handler.args == [null]` (This command is called with something, but not matched with your pattern array.)
 - `/tv on` : `handler.args[0] == 'on'`
