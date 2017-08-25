@@ -20,7 +20,7 @@ getCommands: function(commander) {
 ```
 This makes your command `/tvon` to be added in TelegramBot.
 
-Or you can return your commands without `commander` object.
+Or you can just return your commands array instead of using `commander` object.
 ```javascript
 getCommands: function(commander) {
   return [
