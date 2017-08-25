@@ -1,4 +1,4 @@
-TelegramBot is a bridge interface between user and module. So It is not so useful without supports of other modules.
+TelegramBot is a bridge interface between user and module. So It is not so useful without supports of other modules. (See [[What can my module do with TelegramBot]])
 
 Adding your command to TelegramBot is very easy.
 
@@ -9,7 +9,7 @@ turnOnTV: function() {
   // your code for turning on TV
 },
 ```
-In this case, add below function in your module. It's just 6 lines and it would cause no side-effect to your existing codes.
+In this case, add below function in your module. It has just 6 line codes and it would cause no side-effect to your existing codes.
 ```javascript
 getCommands: function(commander) {
   commander.add({
@@ -18,7 +18,7 @@ getCommands: function(commander) {
   })
 },
 ```
-This makes your command `/tvon` be added in TelegramBot.
+This makes your command `/tvon` to be added in TelegramBot.
 
 Or you can return your commands without `commander` object.
 ```javascript
@@ -33,17 +33,17 @@ getCommands: function(commander) {
 ```
 > Don't use both methods together at same time. Your command will be registered twice.
 
-When this command `/tvon` is called by a user in Telegram, your callback-function named `turnOnTV` will be executed.
+When this command `/tvon` is called by the user in Telegram, your callback-function named `turnOnTV` will be executed.
 It's really easy, isn't it?
 
-`.getCommands()` function is used for getting available commands of your module. It might be also used for other Commander modules like voice assistants, web admins, sensors, buttons, or any other modules which want to command other modules.
+`.getCommands()` function is used for getting available commands of your module. It might be also used for other Commander modules like voice assistants, web admins, sensors, buttons, or any other modules which want to command other modules if they supports.
 
-Wait! If some module has already registered the same command with mine, what happens? 
+Wait! Some module has already registered the same command with mine, what happens? 
 
-In that case, your `/tvon` will be changed to `/tvon0` or `/tvon1` or `/tvon2`, ... automatically. Don't worry. It depends on which modules user has installed. And your callback-function or commands or arguments are never affected.
+In that case, your `/tvon` will be changed to `/tvon0` or `/tvon1` or `/tvon2`, ... automatically. Don't worry. It depends on which modules user installed. And your callback-function or commands or arguments are never affected.
 
 # 2. Use `Notification`
-Your module might be commanded by notification already.
+Your module might be controllable by notification already.
 ```javascript
 notificationReceived: function(notification, payload, sender) {
   if (notification == 'turnOffTV') {
@@ -62,7 +62,7 @@ getCommands: function(commander) {
 When `callback` is omitted, TelegramBot send user's command `/turnOffTV` to your `.notificationReceived()` function as 'notification'.
 
 # 3. Reaction
-But these two methods are not so good because there is no reaction for the user. We can make your command could response.
+But these two methods are not so good because there is no reaction for the user. We can make your command to response.
 ```javascript
 getCommands: function(commander) {
   commander.add({
@@ -96,10 +96,10 @@ command_turnTV: function(command, handler) {
   console.log(handler.args)
 },
 ```
-If a user command `/tv` or `/tv blah blah blah`, Your `handler.args` carries user inputs.
+If the user command `/tv` or `/tv blah blah blah`, your `handler.args` carries user inputs like these.
 - `/tv` : `handler.args == null`
 - `/tv blah blah blah` : `handler.args == 'blah blah blah'`
-You can parse this input by yourself, Or...
+**You can parse this input by yourself, Or...**
 ```javascript
 getCommands: function(commander) {
   commander.add({
@@ -109,7 +109,7 @@ getCommands: function(commander) {
   })
 },
 ```
-You can pre-define pattern of arguements to catch. Matched result would be result of `RegExp.exec()`.
+You can use pre-defined pattern of arguements been caught. Matched values would be result of `RegExp.exec()`.
 - `/tv` : `handler.args == null` (This command is called without any additional parameter.)
 - `/tv blah blah blah` : `handler.args == [null]` (This command is called with something, but not matched with your pattern array.)
 - `/tv on` : `handler.args[0] == 'on'`
@@ -132,7 +132,7 @@ Anyway, like in this case, you can use multi patterns for catching arguments.
 - `/tv what is after:10` : `handler.args == [null, "after:10"]`, `handler.args[0] == null`, `handler.args[1] == 'after:10'`
 - `/tv blah after:5 blah on blah blah` : `handler.args == ["on", "after:5"]`
 
-You can use `()` for grouping or catch complexed pattern. 
+You can use `()` for grouping or catching complexed pattern. 
 ```javascript
 getCommands: function(commander) {
   commander.add({
@@ -163,7 +163,7 @@ If you use `notificationReceived` instead of `callback`, only `handler.args` wil
 # 5. `callback: function(command, handler)`
 Let's examine callback function.
 
-`command` is string of your command. You can control multi commands in one callback function with this parameter.
+`command` is string value of your command. You can control multi commands in one callback function with this parameter.
 ```javascript
 getCommands: function(commander) {
   commander.add({
@@ -182,13 +182,14 @@ command_home: function(command, handler) {
 ```
 
 `handler` object is the magic of this TelegramBot!
+
 Usually, `handler` object has this structure. You can use these values for more detailed execution.
 ```javascript
 TelegramBotMessageHandler = {
   chatId : number or string, // represents which chat room the command came from
   messageId : number or string, // id of this command message
   userId : number or string, // id of the user who sends this command.  
-  sessionId : string, //if this message is the answer of previous .ask(), the seesionId which you've set for this dialog session will be set here.
+  sessionId : string, //if this message is the answer of previous .ask(), the seesionId which you've set for this dialog session will be shown here.
   
   message: [Object], // See below
   args : [Object], // See upper section 4.
@@ -197,7 +198,7 @@ TelegramBotMessageHandler = {
 Details of `message` object:
 ```javascript
 message = {
-  admin: 'admin' or null, //if this message came from admin chat room by admin, this value will be 'admin'
+  admin: 'admin' or null, //if this message came from admin chat room by admin, this value would be 'admin'
   date : number (unix Timestamp), //time of message carried
   message_id : number or string,
   text : string, // whole text of message including command and arguments (e.g. '/tvon blah blah blah')
@@ -226,7 +227,7 @@ See more detailed information : [[Guide for design your command]]
 
 
 # 6. Pour some sugar on me
-You can add description of command for convenience. This description will be shown by `/help [command]`. You can use `markdown`.
+You can add a short description of command for convenience. This description will be shown by `/help [command]`. You can use `markdown`.
 ```javascript
 getCommands: function(commander) {
   commander.add({
