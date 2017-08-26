@@ -62,7 +62,7 @@ getCommands: function(commander) {
 When `callback` is omitted, TelegramBot send user's command `/TURN_OFF_TV` to your `.notificationReceived()` function as 'notification'.
 
 # 3. Reaction
-But these two methods are not so good because there is no reaction for the user. We can make your command to response.
+But these two methods are not so good because there is no reaction for the user. We can make your command to respond.
 ```javascript
 getCommands: function(commander) {
   commander.add({
