@@ -64,12 +64,34 @@ npm install
 ## Commands list
 Try `/commands` in your TelegramBot. Supported commands are dependent on which module you've installed.
 
+Currently supported commands and modules are below;
+```
+/help - MMM-TelegramBot
+/commands - MMM-TelegramBot
+/modules - MMM-TelegramBot
+/mychatid - MMM-TelegramBot
+/allowed - MMM-TelegramBot
+/allowuser - MMM-TelegramBot
+/hideall - MMM-TelegramBot
+/showall - MMM-TelegramBot
+/alert - MMM-TelegramBot
+/reboot - MMM-TelegramBot
+/shutdown - MMM-TelegramBot
+/worldclock - worldclock
+/whennext - MMM-CalendarExt
+/skd - MMM-CalendarExt
+/status - MMM-Tools
+/screen - MMM-Tools
+```
 ## Please add command `/XXX` for module `XXXX`...
 Okay, maybe I can add those commands with ease. But I think this module as some kind of `interface` between user and `module`. Therefore the best is that the module supports Telegram commands by itself. It is not difficult, really. So, you'd better ask the module developer to support this feature.
 
 By example; I COULD add `/screen on` and `/screen off` in TelegramBot. But I didn't. Because there are so many modules which turn the screen on and off, So I think those commands SHOULD belong to those modules. 
 
 If you get a rejection from module developer, I'll consider implementing that command in TelegramBot.
+
+**UPDATED** 
+However I made a module for default system controls. Use [`MMM-Tools`](https://github.com/eouia/MMM-Tools).
 
 ## Why my TelegramBot doesn't react to my command?
 First, your `Mirror` should be running on.
