@@ -83,6 +83,10 @@ Currently supported commands and modules are below;
 /status - MMM-Tools
 /screen - MMM-Tools
 ```
+
+**UPDATED** 
+You can use the result of `/commands` for `/setcommands` of `BotFather`.
+
 ## Please add command `/XXX` for module `XXXX`...
 Okay, maybe I can add those commands with ease. But I think this module as some kind of `interface` between user and `module`. Therefore the best is that the module supports Telegram commands by itself. It is not difficult, really. So, you'd better ask the module developer to support this feature.
 
