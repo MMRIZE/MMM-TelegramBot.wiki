@@ -31,7 +31,19 @@ getCommands: function(commander) {
   ]
 },
 ```
-> Don't use both methods together at same time. Your command will be registered twice.
+
+Or you can add command on runtime dynamically through notification `TELBOT_REGISTER_COMMAND`
+```js
+// In your module.
+this.sendNotification("TELBOT_REGISTER_COMMAND", {
+ command: 'tvon',
+ callback: 'turnOnTV'
+})
+```
+
+
+
+> Don't use above methods together at same time. Your command will be registered twice.
 
 When this command `/tvon` is called by the user in Telegram, your callback-function named `turnOnTV` will be executed.
 It's really easy, isn't it?
