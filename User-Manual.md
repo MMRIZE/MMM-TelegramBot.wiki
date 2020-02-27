@@ -97,6 +97,9 @@ If you get a rejection from module developer, I'll consider implementing that co
 **UPDATED** 
 However I made a module for default system controls. Use [`MMM-Tools`](https://github.com/eouia/MMM-Tools).
 
+**UPDATED Since 1.1.0**
+I added the feature of custom command by user's own. Now you don't need to request command to module developer. Read **[[Custom Command]]
+
 ## Why my TelegramBot doesn't react to my command?
 First, your `Mirror` should be running on.
 
