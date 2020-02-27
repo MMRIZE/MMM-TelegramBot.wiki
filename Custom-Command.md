@@ -1,4 +1,4 @@
-Since `v1.1.0`, a normal user can add his custom command in the configuration without modifying source by himself! (FINALLY!!)
+Since `v1.1.0`, a normal user can add his custom command in the configuration without modifying source(to add `.getCommands()`) by himself, **FINALLY!!**
 
 ```js
 ...
@@ -21,7 +21,7 @@ customCommands: [
 ...
 ```
 This example will register two commands - **`/test`** and **`/detailnews`**.
-Basically, the structure of custom command is the same as the existing command. Read the [[How to add commands]] before.
+Basically, the structure of custom command is the same as the existing command. Read the **[[How to add commands]]** before.
 ```js
 {
   command, /** REQUIRED **/
@@ -51,4 +51,4 @@ Or you can get specific modules like this.
   }
 }
 ```
-Read [[Guide for design command]] also.
+Read **[[Guide for design command]]** also.
