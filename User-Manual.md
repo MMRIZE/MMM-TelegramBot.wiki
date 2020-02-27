@@ -66,22 +66,24 @@ Try `/commands` in your TelegramBot. Supported commands are dependent on which m
 
 Currently supported commands and modules are below;
 ```
-/help - MMM-TelegramBot
-/commands - MMM-TelegramBot
-/modules - MMM-TelegramBot
-/mychatid - MMM-TelegramBot
-/allowed - MMM-TelegramBot
-/allowuser - MMM-TelegramBot
-/hideall - MMM-TelegramBot
-/showall - MMM-TelegramBot
-/alert - MMM-TelegramBot
-/reboot - MMM-TelegramBot
-/shutdown - MMM-TelegramBot
-/worldclock - worldclock
-/whennext - MMM-CalendarExt
-/skd - MMM-CalendarExt
-/status - MMM-Tools
-/screen - MMM-Tools
+help - Show description of commands
+commands - List of available commands
+modules - List of current installed modules
+mychatid - Show `chatId` of this chat room
+allowed - List of allowed users
+allowuser - Allow user temporally
+hideall - Hide All modules
+showall - Show All modules
+alert - Show alert message on your `MagicMirror`
+reboot - Reboot `MagicMirror`
+shutdown - Shutdown `MagicMirror`
+dismissalert - Remove Alert from Mirror
+favor - Load favourite commands as keyboard
+recent - Load recent used commands as keyboard
+resetkeyboard - Reset Kyeboard
+shell - Execute shell script/command directly
+notification - Send custom notification
+screenshot - Take a screenshot of MagicMirror
 ```
 
 **UPDATED** 
