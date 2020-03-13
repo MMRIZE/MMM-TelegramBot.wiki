@@ -4,9 +4,8 @@ Since `v1.2.0`, You have `telecast` feature.
 - telecasting chats from specific chat room(group) to MagicMirror without command. (See `Telecast chats`)
 
 
-![]()
-![]()
-
+![](https://raw.githubusercontent.com/eouia/MMM-TelegramBot/master/sc_fullsize.png)
+![](https://raw.githubusercontent.com/eouia/MMM-TelegramBot/master/sc_overflowed.png)
 
 ## telecast chats
 - To enable telecasting chats from room(group) without command, you need 2 things before.
