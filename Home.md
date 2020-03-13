@@ -3,6 +3,7 @@ Welcome to the MMM-TelegramBot wiki!
 ## For common user
 - [[User Manual]]
 - [[Custom Command]]
+- [[Telecast]]
 
 ## For module developer
 - [[How to add commands]]
