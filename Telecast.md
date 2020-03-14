@@ -9,7 +9,7 @@ Since `v1.2.0`, You have `telecast` feature.
 
 ## telecast chats
 - To enable telecasting chats from room(group) without command, you need 2 things before.
-  1. Your telegramBot has `privacy:disabled`. You can setup privacy mode of bot with `@botfather`.
+  1. Your telegramBot needs `privacy:disabled`. You can setup privacy mode of bot with `@botfather`.
   2. You should know `chatId` of target chat room and your bot is a member of that group. To get `chatId`, use `/mychatid` command in that room after inviting bot.
 - Be careful to use. Bot could obtain private user information (name, profile photo, username and conversations), so you should know what you are doing. Explain to members and get consents before using. All rights and responsibilites are yours.
 - All photos and text messages(except reply to bots) from human members will be telecasted.
