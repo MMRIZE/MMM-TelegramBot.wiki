@@ -88,6 +88,9 @@ screenshot - Take a screenshot of MagicMirror
 
 **UPDATED** 
 You can use the result of `/commands` for `/setcommands` of `BotFather`.
+  - For naming commands, use lower case letters. 
+  - For description, First sentence or line-break should happen in 32 chars.
+
 
 ## Please add command `/XXX` for module `XXXX`...
 Okay, maybe I can add those commands with ease. But I think this module as some kind of `interface` between user and `module`. Therefore the best is that the module supports Telegram commands by itself. It is not difficult, really. So, you'd better ask the module developer to support this feature.
