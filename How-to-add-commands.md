@@ -250,8 +250,3 @@ getCommands: function(commander) {
 },
 ```
 
-# 7. Some tips.
-- To register your commands into Telegram's command hint. (When you type first `/`, the hint will be shown.)
-  - For naming commands, use lower case letters. 
-  - For description, First sentence or line-break should happen in 32 chars.
-  - Then you can activate `/commands` with your TelegramBot and copy the result then go to `@BotFather` and feed it for `/setcommands`.
