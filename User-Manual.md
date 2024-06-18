@@ -28,18 +28,24 @@ npm install
 ```
 
 ### 3) Configuration (Pre-use)
-1. Open `config.js` of `MagicMirror`, add these;
+1. Open `.env` file in your `MMM-TelegramBot` module directory. Or copy it from `env.example`. Then, put your API Key into it.
+```env
+# .env
+TELEGRAM_API_KEY=110201543:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw
+```
+
+``` 
+2. Open `config.js` of `MagicMirror`, add these;
 ```
 {
   module: 'MMM-TelegramBot',
   config: {
-    telegramAPIKey : '<your Telegram API Token>',
     allowedUser : ['<your Telegram username without @>'], // This is NOT the username of bot.
   }
 },
 
 ```
-2. restart your `MagicMirror`.
+3. restart your `MagicMirror`.
 
 ### 4) Back to your Bot and test
 1. Back to the chat room with your Bot in Telegram, try `/help` or `/commands`. Your bot will react!
@@ -51,7 +57,6 @@ npm install
 {
   module: 'MMM-TelegramBot',
   config: {
-    telegramAPIKey : '<your Telegram API Token>',
     allowedUser : ['<your Telegram username without @>'],
     adminChatId : <your admin chat id>,
   }
