@@ -34,7 +34,6 @@ npm install
 TELEGRAM_API_KEY=110201543:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw
 ```
 
-``` 
 2. Open `config.js` of `MagicMirror`, add these;
 ```
 {
